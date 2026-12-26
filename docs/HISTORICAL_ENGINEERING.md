@@ -1,6 +1,6 @@
 # Historical facial segmentation engineering
 
-These are **previous-project engineering references**, supplied by the owner and summarized in blueprint §9's compute gate. They are not current-thesis experiments. The old project, raw histories, screenshots, dataset cleaning lists, loss implementation and checkpoints were not located or opened in this workspace. No prior-project file or environment was modified and no checkpoint was reused.
+These are **previous-project engineering references**, supplied by the owner and summarized in blueprint §9's compute gate. They are not current-thesis experiments. At Phase 0A the old project was not located or inspected. During authorized Phase 0B.1, the owner identified it and source/configuration/history/audit artifacts were inspected read-only. See [HISTORICAL_ASSET_REGISTER.md](HISTORICAL_ASSET_REGISTER.md) for the dated verification, scope limits and newly identified orientation conflict. No prior-project file or environment was modified and no checkpoint was reused.
 
 ## Historical environment and protocol
 
@@ -14,7 +14,7 @@ NVIDIA RTX 3080 Laptop GPU, 16 GiB dedicated VRAM; Windows 11; PyTorch 2.11.0; C
 | DeepLabV3+ / ResNet-18 | 81.89% | 82.5416% | 1,055.0 MiB |
 | SegFormer-B0 | 81.28% | 81.9337% | 1,323.6 MiB |
 
-The test figures come from the current user-supplied historical summary; the v0.2 compute table records validation values and allocated VRAM. No raw result files were independently verified. None is inserted into the new experiment registry as a result or used to select the new production model.
+The test figures originally came from the user-supplied historical summary; the v0.2 compute table records validation values and allocated VRAM. Phase 0B.1 inspection found archived reports/history records consistent with that historical account; no run was reproduced or independently re-evaluated. None is inserted into the new experiment registry as a result or used to select the new production model.
 
 ## Historical recorded durations and caveats
 
@@ -25,7 +25,7 @@ The test figures come from the current user-supplied historical summary; the v0.
 | SegFormer-B0 | 11h 35m 45s | Recorded 30-epoch history; variable epoch timing remains a caveat |
 | Reported total | 43h 53m 25s | Source-reported; individual durations sum to 43h 53m 24s (one-second discrepancy) |
 
-There were 23 preliminary training histories. The blueprint additionally reports 26m 36s training-loop time for those histories, excluding validation; raw logs were not inspected. It describes approximately 22h 42m across 89 epochs after excluding the entire sleep-affected epoch. That is an exclusion-based historical summary, **not an estimate of the active time within the interrupted epoch**. Exact total active computation is unknown; do not rank architectural efficiency from these wall-clock totals.
+There were 23 preliminary training histories. The blueprint additionally reports 26m 36s training-loop time for those histories, excluding validation; that active-time total was not independently reconstructed during the read-only Phase 0B.1 inspection. It describes approximately 22h 42m across 89 epochs after excluding the entire sleep-affected epoch. That is an exclusion-based historical summary, **not an estimate of the active time within the interrupted epoch**. Exact total active computation is unknown; do not rank architectural efficiency from these wall-clock totals.
 
 Peak **allocated** VRAM differs from PyTorch reserved memory and total GPU device usage. Monitoring screenshots were reported around 3.0–3.1 GiB total device usage. CPU RAM was not recorded; do not infer it from VRAM. The previous device-memory readings are not present-day idle memory observations.
 
@@ -45,6 +45,6 @@ All infrastructure and verification in the table is planned, not implemented. Do
 
 ## Permitted knowledge versus restricted reuse
 
-Retain reproducibility practices, metrics definitions, split/leakage safeguards, checkpointing lessons and failure analysis. The historical weighted CE + 0.25 Dice baseline requires actual implementation/class-weight/ignore-label verification before reuse. The established facial label contract is preserved, but release mappings and anatomical orientation still need audit.
+Retain reproducibility practices, metrics definitions, split/leakage safeguards, checkpointing lessons and failure analysis. Phase 0B.1 verified historical source behavior for weighted CE + 0.25 Dice, class-weight derivation and ignore 255, without execution or copying. Reuse still needs separate permission, provenance review and independent new-project validation. The established facial label contract is preserved, but release mappings and anatomical orientation still need audit.
 
 Do not copy old utilities, alter the earlier project, import its raw data/clean lists or reuse model checkpoints without explicit authorization and provenance/access review. If later authorized, preserve old artifacts, document copied source/license/commit and distinguish the new runs. Historical elapsed time or accuracy is neither a new training budget measurement nor evidence that today's environment is ready.

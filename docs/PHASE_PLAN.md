@@ -1,6 +1,6 @@
 # Development phases and approval gates
 
-Source: blueprint §9 and the academic document's six-stage schedule. Seven engineering phases map to those academic stages. Only Phase 0A is authorized. Each new subphase/phase needs explicit owner approval; training, fine-tuning, GPU benchmarks and smoke tests are always manually initiated by the owner. A deliverable named below is planned unless [PHASE_STATUS.md](PHASE_STATUS.md) says otherwise.
+Source: blueprint §9 and the academic document's six-stage schedule. Seven engineering phases map to those academic stages. Phase 0A is complete and Phase 0B.1 conditional pass is accepted. Phase 0B.2 controlled acquisition is conditionally authorized for three datasets; Polyvore remains on hold. Each later subphase/phase needs explicit owner approval; training, fine-tuning, GPU benchmarks and smoke tests are always manually initiated by the owner. A deliverable named below is planned unless [PHASE_STATUS.md](PHASE_STATUS.md) says otherwise.
 
 The blueprint proposes 12 weeks: Phase 0 0.5, Phase 1 1.5, Phase 2 2, Phase 3 2, Phase 4 2.5, Phase 5 1.5 and Phase 6 2. Their sum is 12. The older timeline figure allocates these differently (U02 in DECISIONS). No calendar/deadline is frozen; follow the official university schedule when supplied. The blueprint suggests about 80% research/models/rendering/writing and 20% application engineering. Dataset delays extend the readiness gate rather than justify skipping it.
 
@@ -17,6 +17,12 @@ Academic Stage 1. Objective: establish architecture, provenance, data access and
 - **Prohibited premature activities:** Phase 0B acquisition/audit code, Phase 0C training infrastructure, smoke tests, migrations, endpoints, framework scaffolding, remote pushes and global installs.
 
 ### Phase 0B — Dataset acquisition and audit
+
+**0B.1 — verification/planning:** inspect original sources and small metadata; record permissions/access/release uncertainties, provisional mappings, scoped read-only historical availability and steady/peak storage. No complete datasets, historical copying/execution, installs, environments, model weights, GPU tests, training or additional commits/pushes. This authorized subphase concludes with the report and a stop for review.
+
+**0B.2 — controlled acquisition, CONDITIONALLY AUTHORIZED:** original DeepFashion Category and Attribute Prediction, LaPa and external-only CelebAMask-HQ only, after dataset-specific terms/access and selected-file storage checks. Hash/test archives, reject unsafe paths/unexpected executable content, extract native contents into isolated ignored raw directories and record completeness/preliminary inventory. Polyvore download and historical copying remain prohibited. Publish the approved documentation closeout once; preserve the foundation tag. No dataset auditing, cleaning/balancing, preprocessing, harmonization, new splits, mapping freeze, installs/environments, weights or training.
+
+**0B.3 — dataset auditing/preprocessing, NOT AUTHORIZED:** later review actual annotations/images/splits, orientation, overlap and mapping proposals within a separately approved scope. Acquisition is not data-quality/leakage certification or complete readiness approval. Polyvore is a critical-path dependency until owner access/terms and later acquisition approval are obtained.
 
 - **Objectives:** establish legal/research access, exact releases, reproducible inventory, annotation validity and leakage-safe candidate splits.
 - **Deliverables:** access/terms evidence, disk-placement plan, immutable raw checksums, dataset manifests/schema definitions, corruption/duplicate and identity/item overlap reports, class distributions, inspected DeepFashion mapping proposal and harmonized face label specification. Future `audit_datasets.py` and `prepare_{deepfashion,polyvore,lapa,celebamask}.py` belong here, after authorization.

@@ -119,7 +119,13 @@ def main() -> int:
     check("required_leaf_directories", lambda: (all((ROOT / p).is_dir() for p in LEAVES), len(LEAVES)))
     check("placeholder_only_implementation_directories", lambda: (
         all(sorted(x.name for x in (ROOT / p).iterdir()) == [".gitkeep"]
-            and (ROOT / p / ".gitkeep").stat().st_size == 0 for p in LEAVES), len(LEAVES)))
+            and (ROOT / p / ".gitkeep").stat().st_size == 0
+            for p in LEAVES if p != "ml/datasets/raw")
+        and (ROOT / "ml/datasets/raw/.gitkeep").stat().st_size == 0
+        and all(p.name == ".gitkeep" or (p.is_dir() and not p.is_symlink()
+                    and p.name in {"deepfashion", "lapa", "celebamask-hq"})
+                for p in (ROOT / "ml/datasets/raw").iterdir()),
+        "Implementation/processed directories remain placeholders; only authorized ignored raw dataset roots allowed."))
     check("original_sources_unchanged", lambda: (
         all(digest(reference_root / x["filename"]) == x["sha256"] for x in source_inventory),
         "All owner-held reference hashes verified."), private=True)
@@ -239,11 +245,14 @@ def main() -> int:
             owner_ok = True  # A public checkout is not required to impersonate the owner.
         tag = git("rev-parse", "--verify", TAG + "^{commit}")
         head = git("rev-parse", "--verify", "HEAD")
-        tag_ok = tag.returncode != 0 or (head.returncode == 0 and tag.stdout == head.stdout)
+        foundation = b"86af3b751490b5a4afd859718ad9558295a39611"
+        tag_ok = tag.returncode != 0 or (head.returncode == 0
+            and tag.stdout.strip() == foundation
+            and git("merge-base", "--is-ancestor", TAG + "^{commit}", "HEAD").returncode == 0)
         return branch == b"main" and remote_ok and owner_ok and tag_ok, {
             "release_lifecycle": True, "approved_remote_only": remote_ok,
             "owner_identity_verified_locally": owner_ok if local_available else "not required for public checkout",
-            "tag_matches_head_if_present": tag_ok,
+            "foundation_tag_pinned_and_ancestor_if_present": tag_ok,
         }
 
     check("authorized_git_release_state", git_state)

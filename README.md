@@ -6,7 +6,7 @@ AestheticAI is a **source-available undergraduate research project** investigati
 
 The planned system combines intelligent wardrobe management, learned outfit compatibility, personalized makeup, facial segmentation/rendering, three joint recommendation modes and content-based feedback. Computer vision supports the primary contribution: coordinating outfit and makeup choices within one recommendation mechanism.
 
-**Current state: Phase 0A foundation only.** This repository contains architecture, research protocols, governance, a static validation utility and reserved project directories. No application, acquired dataset, trained model or current-project experimental result is provided. Phase 0B.1 requires separate approval. Model training and GPU tests are always initiated manually by the project owner.
+**Current state: Phase 0B.1 conditional pass accepted; controlled Phase 0B.2 acquisition authorized subject to dataset-specific gates.** Source, permission, technical and storage findings are documented. Dataset payloads and operational evidence are excluded from this public repository; no application, trained model or current-project experimental result is provided. Polyvore acquisition remains on hold and is a critical-path dependency. Anatomical left/right is the intended canonical facial convention pending actual mask verification. Dataset auditing/preprocessing, environments and training require later authorization. Model training and GPU tests are always initiated manually by the project owner.
 
 ## Documentation
 
@@ -14,6 +14,7 @@ The planned system combines intelligent wardrobe management, learned outfit comp
 - [Phase plan](docs/PHASE_PLAN.md), [current status](docs/PHASE_STATUS.md), [decisions](docs/DECISIONS.md) and [source governance](docs/SOURCES.md).
 - [Experiments](docs/EXPERIMENTS.md), [dataset status](docs/DATASETS.md), [compute budget](docs/COMPUTE_BUDGET.md) and [historical engineering](docs/HISTORICAL_ENGINEERING.md).
 - [Storage plan](docs/STORAGE_PLAN.md), [environment summary](docs/ENVIRONMENT.md), [validation](docs/VALIDATION.md) and [Phase 0A report](docs/PHASE_0A_REPORT.md).
+- [Phase 0B.1 report](docs/PHASE_0B1_REPORT.md), [dataset access/permission register](docs/DATASET_ACCESS_REGISTER.md) and [historical asset verification](docs/HISTORICAL_ASSET_REGISTER.md).
 
 ## Repository layout
 
@@ -42,7 +43,7 @@ python -B tools/validate_foundation.py
 
 This checks documentation, structure and Git hygiene. It performs no installs, acquisition, model imports or GPU workloads. Owner-only source/relocation checks require private records; a fresh public checkout reports them unavailable rather than claiming verification. Use `--require-local-evidence` for the complete owner-workspace gate.
 
-`.env.example` contains portable examples and non-working credential placeholders. Exact paths belong in ignored local configuration. Private academic documents, identifiers, raw inspection evidence, datasets, weights and personal images are withheld from Git. No application installation/run command is supplied because implementation is outside Phase 0A.
+`.env.example` contains portable examples and non-working credential placeholders. Exact paths belong in ignored local configuration. Private academic documents, identifiers, raw inspection evidence, datasets, weights and personal images are withheld from Git. No application installation/run command is supplied because implementation is outside the current authorized scope.
 
 ## License
 
